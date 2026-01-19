@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Profile (Demo)</title>
+
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{margin:0;background:#f2f3f7;display:flex;justify-content:center;padding:20px 0}
+.phone{width:390px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+.header{padding:16px;text-align:center;font-weight:600;border-bottom:1px solid #eee;position:relative}
+.back{position:absolute;left:16px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:22px;color:#2f6fed}
+.tabs{display:flex;margin:12px;background:#f0f1f4;border-radius:12px}
+.tab{flex:1;text-align:center;padding:8px;font-size:14px;color:#777}
+.tab.active{background:#fff;border-radius:12px;color:#000;font-weight:500}
+.content{padding:16px}
+.field{margin-bottom:14px}
+.label{font-size:12px;color:#888;margin-bottom:4px}
+.value,input{font-size:16px;width:100%;border:none;border-bottom:1px solid #ddd;padding:4px 0}
+.btn{margin:16px;border-radius:12px;padding:14px;font-size:16px;border:none;width:calc(100% - 32px)}
+.primary{background:#2f6fed;color:#fff}
+.note{text-align:center;font-size:11px;color:#999;padding-bottom:12px}
+</style>
+</head>
+
+<body>
+<div class="phone">
+  <div class="header">
+    <button class="back" onclick="history.back()">‹</button>
+    Удостоверение личности
+  </div>
+
+  <div class="tabs">
+    <div class="tab">Документ</div>
+    <div class="tab active">Реквизиты</div>
+  </div>
+
+  <div class="content">
+    <div class="field">
+      <div class="label">Имя</div>
+      <input id="name">
+    </div>
+    <div class="field">
+      <div class="label">Дата рождения</div>
+      <input id="birth" type="date">
+    </div>
+    <div class="field">
+      <div class="label">ID клиента</div>
+      <input id="clientId">
+    </div>
+  </div>
+
+  <button class="btn primary" onclick="save()">Сохранить</button>
+  <div class="note"></div>
+</div>
+
+<script>
+const fields=["name","birth","clientId"];
+fields.forEach(id=>{
+  const el=document.getElementById(id);
+  el.value=localStorage.getItem(id)||"";
+});
+function save(){
+  fields.forEach(id=>{
+    localStorage.setItem(id,document.getElementById(id).value);
+  });
+  alert("Данные сохранены");
+}
+</script>
+</body>
+</html>
